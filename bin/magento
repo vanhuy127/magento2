@@ -1,0 +1,16 @@
+#!/bin/bash
+# Run Magento CLI commands inside the container
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+
+cd "$PROJECT_DIR/docker"
+
+# Check if vendor exists inside container
+if docker compose exec -T phpfpm test -f /var/www/html/vendor/magento/community-edition/bin/magento 2>/dev/null; then
+    docker compose exec -u www-data phpfpm php /var/www/html/vendor/magento/community-edition/bin/magento "$@"
+else
+    echo "Error: Magento vendor not installed yet."
+    echo "Run 'bin/composer install' first inside the container."
+    exit 1
+fi

@@ -1,0 +1,23 @@
+# Git worktrees
+/worktrees/
+
+# --- Magento Core & Dependencies ---
+/src/vendor/
+/src/auth.json
+/src/.env
+/.env
+
+# --- Magento Generated & Temporary Files ---
+/src/var/*
+!/src/var/.htaccess
+/src/generated/*
+/src/pub/static/*
+!/src/pub/static/.htaccess
+/src/pub/media/*
+!/src/pub/media/.htaccess
+
+# --- IDE & OS ---
+.vscode/
+.idea/
+.DS_Store
+thumbs.db

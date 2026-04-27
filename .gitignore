@@ -11,6 +11,7 @@
 /src/var/*
 !/src/var/.htaccess
 /src/generated/*
+/src/app/generated/*
 /src/pub/static/*
 !/src/pub/static/.htaccess
 /src/pub/media/*

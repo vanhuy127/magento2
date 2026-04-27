@@ -2033,4 +2033,6 @@
             <argument name="commandRenderer" xsi:type="object">Magento\Framework\Shell\CommandRendererBackground</argument>
         </arguments>
     </virtualType>
+    <preference for="Training\Review\Api\ReviewRepositoryInterface" type="Training\Review\Model\ReviewRepository"/>
+    <preference for="Training\Review\Api\Data\ReviewInterface" type="Training\Review\Model\Review"/>
 </config>

@@ -10,12 +10,10 @@
     "autoload": {
         "exclude-from-classmap": ["**/dev/**", "**/update/**", "**/*Test/**"],
         "files": ["app/etc/NonComposerComponentRegistration.php"],
-        "psr4": {
+        "psr-4": {
             "Magento\\Setup\\": "setup/src/Magento/Setup/",
-            "Training\\": "app/code/Training/"
-        },
-        "psr0": {
-            "": ["app/code/", "generated/code/"]
+            "Magento\\": "app/code/Magento/",
+            "": "app/code/"
         }
     },
     "repositories": [
@@ -27,6 +25,7 @@
     "minimum-stability": "stable",
     "prefer-stable": true,
     "config": {
+        "platform-check": false,
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {

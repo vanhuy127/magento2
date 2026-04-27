@@ -3,6 +3,7 @@ return [
     'modules' => [
         'Magento_AdminAnalytics' => 1,
         'Magento_Store' => 1,
+        'Training_Review' => 1,
         'Magento_AdvancedPricingImportExport' => 1,
         'Magento_Csp' => 1,
         'Magento_Amqp' => 1,

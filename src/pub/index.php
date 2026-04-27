@@ -1,15 +1,21 @@
 <?php
 /**
  * Public alias for the application entry point
- *
- * Copyright © Magento, Inc. All rights reserved.
- * See COPYING.txt for license details.
  */
 
 use Magento\Framework\App\Bootstrap;
 
+// 1. Nạp Autoload (Thư mục vendor nằm cùng cấp với file bootstrap.php)
+$vendorAutoload = __DIR__ . '/../vendor/autoload.php';
+
+if (file_exists($vendorAutoload)) {
+    require $vendorAutoload;
+}
+
 try {
-    require __DIR__ . '/../app/bootstrap.php';
+    // 2. Vì index.php nằm trong folder 'pub', nên ta lùi 1 cấp để ra 'src'
+    // Sau đó gọi trực tiếp bootstrap.php
+    require __DIR__ . '/../bootstrap.php'; 
 } catch (\Exception $e) {
     echo <<<HTML
 <div style="font:12px/1.35em arial, helvetica, sans-serif;">
